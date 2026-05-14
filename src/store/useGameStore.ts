@@ -1,98 +1,160 @@
 import { create } from "zustand";
-import type { GameState } from "../game/types";
-import { INITIAL_STATE, RESOURCE_LIMITS } from "../game/constants";
-import { simulateTick } from "../game/simulation";
-import { loadGame, saveGame, clearSave } from "../game/save";
+import {
+  UPGRADES,
+  HELPER_COST_BASE,
+  HELPER_COST_MULTIPLIER,
+  HELPER_MAX_COUNT,
+  PEBBLE_COST_BASE,
+  PEBBLE_COST_MULTIPLIER,
+  PEBBLE_MAX_COUNT,
+} from "../game/config/balance";
+import {
+  type SaveData,
+  createDefaultSave,
+  loadSave,
+  saveGame as persistSave,
+  clearSave,
+} from "../game/save";
 
-interface GameActions {
-  tick: () => void;
-  addAnt: () => void;
-  addBedbug: () => void;
-  addGrass: () => void;
-  addWater: () => void;
-  trimGrass: () => void;
-  manualTick: () => void;
+interface PebboState {
+  shards: number;
+  upgrades: {
+    helperSpeed: number;
+    punchAccuracy: number;
+    pebbleValue: number;
+    punchRhythm: number;
+  };
+  helperCount: number;
+  pebbleCount: number;
+  selectedCosmetic: string;
+  totalHits: number;
+  totalMisses: number;
+
+  addShards: (amount: number) => void;
+  spendShards: (amount: number) => boolean;
+  getUpgradeCost: (key: keyof PebboState["upgrades"]) => number;
+  buyUpgrade: (key: keyof PebboState["upgrades"]) => boolean;
+  getHelperCost: () => number;
+  addHelper: () => boolean;
+  getPebbleCost: () => number;
+  addPebble: () => boolean;
+  setCosmetic: (id: string) => void;
+  loadGame: () => void;
+  saveGame: () => void;
   resetGame: () => void;
-  toggleLowPowerMode: () => void;
-  toggleMusic: () => void;
-  loadGameState: () => void;
-  saveGameState: () => void;
 }
 
-export type GameStore = GameState & GameActions;
-
-function clampValue(value: number, min: number, max: number): number {
-  if (value < min) return min;
-  if (value > max) return max;
-  return value;
+function calcCost(base: number, multiplier: number, level: number): number {
+  return Math.round(base * Math.pow(multiplier, level));
 }
 
-export const useGameStore = create<GameStore>((set, get) => ({
-  ...INITIAL_STATE,
+export const useGameStore = create<PebboState>((set, get) => ({
+  shards: 0,
+  upgrades: {
+    helperSpeed: 0,
+    punchAccuracy: 0,
+    pebbleValue: 0,
+    punchRhythm: 0,
+  },
+  helperCount: 1,
+  pebbleCount: 1,
+  selectedCosmetic: "default",
+  totalHits: 0,
+  totalMisses: 0,
 
-  tick: () => {
-    const current = get();
-    const next = simulateTick(current, 1);
-    set({ ...next });
+  addShards: (amount: number) => {
+    set((s) => ({ shards: s.shards + amount }));
   },
 
-  addAnt: () => {
+  spendShards: (amount: number): boolean => {
+    const { shards } = get();
+    if (shards < amount) return false;
+    set({ shards: shards - amount });
+    return true;
+  },
+
+  getUpgradeCost: (key: keyof PebboState["upgrades"]): number => {
+    const upgrade = UPGRADES[key];
+    const level = get().upgrades[key];
+    return calcCost(upgrade.baseCost, upgrade.costMultiplier, level);
+  },
+
+  buyUpgrade: (key: keyof PebboState["upgrades"]): boolean => {
+    const cost = get().getUpgradeCost(key);
+    if (!get().spendShards(cost)) return false;
     set((s) => ({
-      animals: { ...s.animals, ant: s.animals.ant + 1 },
+      upgrades: {
+        ...s.upgrades,
+        [key]: s.upgrades[key] + 1,
+      },
     }));
+    return true;
   },
 
-  addBedbug: () => {
-    set((s) => ({
-      animals: { ...s.animals, bedbug: s.animals.bedbug + 1 },
-    }));
+  getHelperCost: (): number => {
+    const count = get().helperCount;
+    return calcCost(HELPER_COST_BASE, HELPER_COST_MULTIPLIER, count - 1);
   },
 
-  addGrass: () => {
-    set((s) => ({
-      grass: clampValue(s.grass + 5, RESOURCE_LIMITS.grass.min, RESOURCE_LIMITS.grass.max),
-    }));
+  addHelper: (): boolean => {
+    const { helperCount } = get();
+    if (helperCount >= HELPER_MAX_COUNT) return false;
+    const cost = get().getHelperCost();
+    if (!get().spendShards(cost)) return false;
+    set({ helperCount: helperCount + 1 });
+    return true;
   },
 
-  addWater: () => {
-    set((s) => ({
-      water: clampValue(s.water + 10, RESOURCE_LIMITS.water.min, RESOURCE_LIMITS.water.max),
-    }));
+  getPebbleCost: (): number => {
+    const count = get().pebbleCount;
+    return calcCost(PEBBLE_COST_BASE, PEBBLE_COST_MULTIPLIER, count - 1);
   },
 
-  trimGrass: () => {
-    set((s) => ({
-      grass: clampValue(s.grass - 10, RESOURCE_LIMITS.grass.min, RESOURCE_LIMITS.grass.max),
-    }));
+  addPebble: (): boolean => {
+    const { pebbleCount } = get();
+    if (pebbleCount >= PEBBLE_MAX_COUNT) return false;
+    const cost = get().getPebbleCost();
+    if (!get().spendShards(cost)) return false;
+    set({ pebbleCount: pebbleCount + 1 });
+    return true;
   },
 
-  manualTick: () => {
-    const current = get();
-    const next = simulateTick(current, 1);
-    set({ ...next });
+  setCosmetic: (id: string) => {
+    set({ selectedCosmetic: id });
+  },
+
+  loadGame: () => {
+    const data = loadSave();
+    if (data) {
+      set({
+        shards: data.shards,
+        upgrades: { ...data.upgrades },
+        helperCount: data.helperCount,
+        pebbleCount: data.pebbleCount,
+        selectedCosmetic: data.selectedCosmetic,
+        totalHits: data.totalHits ?? 0,
+        totalMisses: data.totalMisses ?? 0,
+      });
+    }
+  },
+
+  saveGame: () => {
+    const s = get();
+    const data: SaveData = {
+      version: 1,
+      shards: s.shards,
+      upgrades: { ...s.upgrades },
+      helperCount: s.helperCount,
+      pebbleCount: s.pebbleCount,
+      selectedCosmetic: s.selectedCosmetic,
+      totalHits: s.totalHits,
+      totalMisses: s.totalMisses,
+    };
+    persistSave(data);
   },
 
   resetGame: () => {
     clearSave();
-    set({ ...INITIAL_STATE, lastTickAt: Date.now() });
-  },
-
-  toggleLowPowerMode: () => {
-    set((s) => ({ lowPowerMode: !s.lowPowerMode }));
-  },
-
-  toggleMusic: () => {
-    set((s) => ({ musicEnabled: !s.musicEnabled }));
-  },
-
-  loadGameState: () => {
-    const saved = loadGame();
-    if (saved) {
-      set({ ...saved });
-    }
-  },
-
-  saveGameState: () => {
-    saveGame(get());
+    set(createDefaultSave());
   },
 }));

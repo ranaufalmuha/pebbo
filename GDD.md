@@ -62,15 +62,15 @@ Monetization dan retention bisa datang dari attachment ke helper. Helper harus t
 4. Helper mulai animasi punch.
 5. Sistem menentukan hit atau miss.
 6. Jika hit:
+   - Pebble menghasilkan shard.
+   - Pebble terdorong dan menggelinding.
+   - Helper mencari target lagi.
 
-   * Pebble menghasilkan shard.
-   * Pebble terdorong dan menggelinding.
-   * Helper mencari target lagi.
 7. Jika miss:
+   - Tidak ada shard atau shard sangat kecil.
+   - Helper melakukan animasi lucu.
+   - Pebble mungkin tetap bergerak sedikit atau helper harus mengejar ulang.
 
-   * Tidak ada shard atau shard sangat kecil.
-   * Helper melakukan animasi lucu.
-   * Pebble mungkin tetap bergerak sedikit atau helper harus mengejar ulang.
 8. Player memakai shard untuk membeli upgrade, helper baru, atau cosmetics.
 9. Loop berulang secara idle.
 
@@ -91,11 +91,11 @@ Monetization dan retention bisa datang dari attachment ke helper. Helper harus t
 
 Pebble adalah objek utama di arena. Pebble bisa:
 
-* diam,
-* menggelinding,
-* memantul pelan di dinding arena,
-* ditinju helper,
-* menghasilkan shard saat terkena pukulan.
+- diam,
+- menggelinding,
+- memantul pelan di dinding arena,
+- ditinju helper,
+- menghasilkan shard saat terkena pukulan.
 
 Pebble bukan musuh. Pebble adalah objek resource yang hidup secara fisik.
 
@@ -120,10 +120,10 @@ Setiap helper punya peluang berhasil memukul.
 
 Contoh awal:
 
-* Pebbo: 75% hit chance
-* Boxer Pebbo: 85% hit chance
-* Sleepy Pebbo: 60% hit chance tapi punya animasi lucu dan murah
-* Focus Pebbo: 95% hit chance tapi lebih lambat
+- Pebbo: 75% hit chance
+- Boxer Pebbo: 85% hit chance
+- Sleepy Pebbo: 60% hit chance tapi punya animasi lucu dan murah
+- Focus Pebbo: 95% hit chance tapi lebih lambat
 
 Hit chance membuat game punya variasi tanpa perlu mekanik rumit.
 
@@ -133,19 +133,19 @@ Miss harus lucu, bukan menyebalkan.
 
 Contoh animasi miss:
 
-* Helper memukul udara dan berputar sedikit.
-* Helper hampir jatuh lalu pura-pura tidak terjadi apa-apa.
-* Helper terlihat kaget.
-* Helper malu dan menutup wajah.
-* Helper memukul terlalu pelan lalu pebble tidak bergerak.
-* Helper bersin sebelum memukul.
+- Helper memukul udara dan berputar sedikit.
+- Helper hampir jatuh lalu pura-pura tidak terjadi apa-apa.
+- Helper terlihat kaget.
+- Helper malu dan menutup wajah.
+- Helper memukul terlalu pelan lalu pebble tidak bergerak.
+- Helper bersin sebelum memukul.
 
 Miss juga bisa tetap memberi reward kecil agar player tidak merasa rugi total.
 
 Contoh:
 
-* Hit: +10 shard
-* Miss: +1 sparkle shard
+- Hit: +10 shard
+- Miss: +1 sparkle shard
 
 ---
 
@@ -157,10 +157,10 @@ Arena ideal berbentuk lingkaran atau rounded square.
 
 Tujuannya:
 
-* Pebble tidak mudah stuck di sudut tajam.
-* Gerakan terlihat natural.
-* Helper mudah mengejar target.
-* Visual terasa cozy seperti taman batu kecil.
+- Pebble tidak mudah stuck di sudut tajam.
+- Gerakan terlihat natural.
+- Helper mudah mengejar target.
+- Visual terasa cozy seperti taman batu kecil.
 
 ### 6.2 Arena Boundary
 
@@ -180,11 +180,11 @@ Setelah dipukul, pebble terdorong ke arah tertentu.
 
 Rumus sederhana:
 
-* Helper menghadap pebble.
-* Punch memberi impulse ke pebble menjauh dari helper.
-* Pebble menggelinding beberapa detik.
-* Friction memperlambat pebble.
-* Helper mengejar pebble lagi.
+- Helper menghadap pebble.
+- Punch memberi impulse ke pebble menjauh dari helper.
+- Pebble menggelinding beberapa detik.
+- Friction memperlambat pebble.
+- Helper mengejar pebble lagi.
 
 Ini menciptakan loop visual yang jelas: **kejar → pukul → pebble pergi → kejar lagi**.
 
@@ -201,26 +201,25 @@ Helper adalah karakter kecil yang melakukan semua aksi utama. Mereka bukan peker
 Helper cukup punya state sederhana:
 
 1. **Idle**
+   - Berdiri, melihat sekitar, berkedip.
 
-   * Berdiri, melihat sekitar, berkedip.
 2. **Find Target**
+   - Memilih pebble terdekat atau pebble bernilai tinggi.
 
-   * Memilih pebble terdekat atau pebble bernilai tinggi.
 3. **Move To Target**
+   - Berjalan/berlari kecil ke pebble.
 
-   * Berjalan/berlari kecil ke pebble.
 4. **Aim**
+   - Berhenti sebentar, bersiap memukul.
 
-   * Berhenti sebentar, bersiap memukul.
 5. **Punch**
+   - Melakukan animasi punch.
 
-   * Melakukan animasi punch.
 6. **React**
+   - Hit reaction atau miss reaction.
 
-   * Hit reaction atau miss reaction.
 7. **Repeat**
-
-   * Cari target lagi.
+   - Cari target lagi.
 
 ### 7.3 Helper Stats
 
@@ -234,10 +233,10 @@ Helper cukup punya state sederhana:
 
 Untuk MVP, cukup gunakan:
 
-* Move Speed
-* Punch Rate
-* Hit Chance
-* Shard Bonus
+- Move Speed
+- Punch Rate
+- Hit Chance
+- Shard Bonus
 
 Punch Power bisa dibuat tetap dulu supaya physics mudah dikontrol.
 
@@ -247,40 +246,40 @@ Punch Power bisa dibuat tetap dulu supaya physics mudah dikontrol.
 
 Helper standar.
 
-* Balanced
-* Murah
-* Cocok untuk awal game
+- Balanced
+- Murah
+- Cocok untuk awal game
 
 #### Boxer Pebbo
 
 Helper dengan hit chance lebih tinggi.
 
-* Lebih sering hit
-* Memakai sarung tinju
-* Cocok untuk monetisasi costume
+- Lebih sering hit
+- Memakai sarung tinju
+- Cocok untuk monetisasi costume
 
 #### Sleepy Pebbo
 
 Helper lambat tapi lucu.
 
-* Sering miss
-* Animasi miss paling cute
-* Bisa populer sebagai karakter meme
+- Sering miss
+- Animasi miss paling cute
+- Bisa populer sebagai karakter meme
 
 #### Swift Pebbo
 
 Helper cepat.
 
-* Mengejar pebble dengan cepat
-* Hit chance biasa
-* Bagus untuk arena dengan banyak pebble
+- Mengejar pebble dengan cepat
+- Hit chance biasa
+- Bagus untuk arena dengan banyak pebble
 
 #### Lucky Pebbo
 
 Helper dengan peluang critical.
 
-* Tidak perlu di MVP
-* Bisa jadi unlock mid-game
+- Tidak perlu di MVP
+- Bisa jadi unlock mid-game
 
 ---
 
@@ -292,33 +291,33 @@ Helper dengan peluang critical.
 
 Pebble awal.
 
-* Nilai rendah
-* Mudah dipukul
-* Gerakan ringan
+- Nilai rendah
+- Mudah dipukul
+- Gerakan ringan
 
 #### Smooth Peridot Pebble
 
 Pebble lebih bagus.
 
-* Nilai sedang
-* Menghasilkan shard lebih banyak
-* Gerakan lebih stabil
+- Nilai sedang
+- Menghasilkan shard lebih banyak
+- Gerakan lebih stabil
 
 #### Heavy Peridot Pebble
 
 Pebble besar.
 
-* Nilai tinggi
-* Lebih lambat bergerak
-* Butuh helper lebih kuat atau lebih banyak pukulan
+- Nilai tinggi
+- Lebih lambat bergerak
+- Butuh helper lebih kuat atau lebih banyak pukulan
 
 #### Glowy Pebble
 
 Pebble rare.
 
-* Kadang muncul
-* Memberi bonus shard
-* Visual glowing lembut
+- Kadang muncul
+- Memberi bonus shard
+- Visual glowing lembut
 
 ### 8.2 Pebble Spawn
 
@@ -339,19 +338,19 @@ Currency utama: **Peridot Shard**.
 
 Shard didapat dari:
 
-* successful punch,
-* critical punch,
-* rare pebble,
-* idle bonus,
-* milestone reward.
+- successful punch,
+- critical punch,
+- rare pebble,
+- idle bonus,
+- milestone reward.
 
 ### 9.2 Economy Formula MVP
 
 Contoh sederhana:
 
-* Base shard per hit = pebble value × helper shard multiplier
-* Miss reward = 10% dari base shard, atau 0 jika ingin lebih strict
-* Critical = 2× base shard
+- Base shard per hit = pebble value × helper shard multiplier
+- Miss reward = 10% dari base shard, atau 0 jika ingin lebih strict
+- Critical = 2× base shard
 
 Contoh:
 
@@ -371,9 +370,9 @@ Cost = baseCost × 1.15^level
 
 Untuk MVP, hindari angka terlalu besar di awal. Target awal:
 
-* 1 menit pertama: player membeli upgrade pertama.
-* 3 menit pertama: player membeli helper kedua.
-* 5–8 menit: arena mulai terasa hidup.
+- 1 menit pertama: player membeli upgrade pertama.
+- 3 menit pertama: player membeli helper kedua.
+- 5–8 menit: arena mulai terasa hidup.
 
 ---
 
@@ -407,24 +406,24 @@ Nama upgrade harus cozy, bukan combat-heavy.
 
 Contoh:
 
-* Better Mittens
-* Soft Training
-* Shiny Focus
-* Pebble Polish
-* Comfy Shoes
-* Lucky Sprout
-* Warm-Up Stretch
-* Tiny Gloves
+- Better Mittens
+- Soft Training
+- Shiny Focus
+- Pebble Polish
+- Comfy Shoes
+- Lucky Sprout
+- Warm-Up Stretch
+- Tiny Gloves
 
 Hindari nama seperti “Damage”, “Attack Power”, “Weapon Upgrade” jika ingin tetap cozy.
 
 Gunakan istilah:
 
-* Punch Strength
-* Punch Rhythm
-* Accuracy
-* Pebble Shine
-* Helper Focus
+- Punch Strength
+- Punch Rhythm
+- Accuracy
+- Pebble Shine
+- Helper Focus
 
 ---
 
@@ -440,67 +439,63 @@ Cosmetic tidak perlu memengaruhi gameplay. Ini menjaga game tetap fair dan cozy.
 
 #### Hats
 
-* Leaf hat
-* Mushroom hat
-* Miner cap
-* Beanie
-* Wizard hat
-* Frog hood
-* Tiny crown
+- Leaf hat
+- Mushroom hat
+- Miner cap
+- Beanie
+- Wizard hat
+- Frog hood
+- Tiny crown
 
 #### Gloves
 
-* Boxing gloves
-* Wool gloves
-* Star gloves
-* Crystal gloves
-* Puffy mittens
+- Boxing gloves
+- Wool gloves
+- Star gloves
+- Crystal gloves
+- Puffy mittens
 
 #### Outfits
 
-* Gardener outfit
-* Pajamas
-* Adventurer cloak
-* Raincoat
-* School uniform
-* Cozy sweater
+- Gardener outfit
+- Pajamas
+- Adventurer cloak
+- Raincoat
+- School uniform
+- Cozy sweater
 
 #### Expressions
 
-* Sleepy face
-* Confident face
-* Shy face
-* Excited face
+- Sleepy face
+- Confident face
+- Shy face
+- Excited face
 
 #### Trails
 
-* Tiny leaves
-* Sparkles
-* Soft dust
-* Peridot glow
+- Tiny leaves
+- Sparkles
+- Soft dust
+- Peridot glow
 
 ### 11.3 Cosmetic Monetization Options
 
 Potential models:
 
 1. **Premium game + unlockable cosmetics**
-
-   * Cocok untuk Steam.
-   * Tidak terasa predatory.
+   - Cocok untuk Steam.
+   - Tidak terasa predatory.
 
 2. **Free demo + paid full version**
-
-   * Demo punya beberapa helper/costume.
-   * Full version unlock progression dan cosmetic collection.
+   - Demo punya beberapa helper/costume.
+   - Full version unlock progression dan cosmetic collection.
 
 3. **Cosmetic DLC packs**
-
-   * Seasonal costume pack.
-   * Tidak perlu live-service berat.
+   - Seasonal costume pack.
+   - Tidak perlu live-service berat.
 
 4. **Supporter Pack**
-
-   * Berisi costume eksklusif, wallpaper, soundtrack, artbook kecil.
+   - Berisi costume eksklusif, wallpaper, soundtrack, artbook kecil.
 
 Untuk awal, model paling aman:
 
@@ -514,48 +509,48 @@ Untuk awal, model paling aman:
 
 Goal:
 
-* Player paham loop.
-* Player melihat miss yang lucu.
-* Player membeli upgrade pertama.
-* Player membeli helper kedua.
+- Player paham loop.
+- Player melihat miss yang lucu.
+- Player membeli upgrade pertama.
+- Player membeli helper kedua.
 
 Experience:
 
-* 1 pebble
-* 1 helper
-* Shard income lambat tapi jelas
-* Banyak feedback kecil
+- 1 pebble
+- 1 helper
+- Shard income lambat tapi jelas
+- Banyak feedback kecil
 
 ### 12.2 Mid Game: 5–30 Minutes
 
 Goal:
 
-* Arena mulai hidup.
-* Player punya beberapa helper.
-* Pebble mulai banyak.
-* Upgrade terasa berarti.
+- Arena mulai hidup.
+- Player punya beberapa helper.
+- Pebble mulai banyak.
+- Upgrade terasa berarti.
 
 Experience:
 
-* 3–8 helper
-* 2–5 pebble
-* Beberapa costume unlock
-* Shard per second jelas naik
+- 3–8 helper
+- 2–5 pebble
+- Beberapa costume unlock
+- Shard per second jelas naik
 
 ### 12.3 Late Game: 30+ Minutes
 
 Goal:
 
-* Player melihat sistem berjalan sendiri.
-* Helper collection menjadi motivasi.
-* Arena terlihat cozy dan aktif.
+- Player melihat sistem berjalan sendiri.
+- Helper collection menjadi motivasi.
+- Arena terlihat cozy dan aktif.
 
 Experience:
 
-* 10+ helper
-* Multiple pebble types
-* Costume collection
-* Optional prestige/reset system
+- 10+ helper
+- Multiple pebble types
+- Costume collection
+- Optional prestige/reset system
 
 ---
 
@@ -565,23 +560,23 @@ Prestige tidak wajib untuk MVP, tapi bisa ditambahkan agar replayability meningk
 
 Nama cozy untuk prestige:
 
-* Polish the Vault
-* New Season
-* Pebble Festival
-* Garden Renewal
+- Polish the Vault
+- New Season
+- Pebble Festival
+- Garden Renewal
 
 Efek:
 
-* Reset shard dan upgrade tertentu.
-* Memberi permanent bonus.
-* Unlock cosmetic/theme baru.
+- Reset shard dan upgrade tertentu.
+- Memberi permanent bonus.
+- Unlock cosmetic/theme baru.
 
 Contoh reward:
 
-* +5% shard from all punches
-* +2% accuracy
-* rare costume token
-* new arena skin
+- +5% shard from all punches
+- +2% accuracy
+- rare costume token
+- new arena skin
 
 ---
 
@@ -591,11 +586,11 @@ Contoh reward:
 
 Komponen utama:
 
-* Arena di tengah.
-* Currency di kanan atas.
-* Upgrade panel di kanan.
-* Helper/costume panel di bawah atau kanan.
-* Small stats panel opsional.
+- Arena di tengah.
+- Currency di kanan atas.
+- Upgrade panel di kanan.
+- Helper/costume panel di bawah atau kanan.
+- Small stats panel opsional.
 
 ### 14.2 UI Rule
 
@@ -605,15 +600,15 @@ UI jangan mendominasi. Arena harus menjadi fokus.
 
 Saat helper hit:
 
-* Floating text: `+12 shard`
-* Soft sparkle
-* Small punch sound
+- Floating text: `+12 shard`
+- Soft sparkle
+- Small punch sound
 
 Saat helper miss:
 
-* Floating text: `miss!`
-* Cute animation
-* Soft comedic sound
+- Floating text: `miss!`
+- Cute animation
+- Soft comedic sound
 
 ---
 
@@ -621,29 +616,29 @@ Saat helper miss:
 
 ### 15.1 Visual Style
 
-* Cozy pixel art atau soft 2D illustration.
-* Warm lighting.
-* Rounded shapes.
-* Low visual aggression.
-* Soft green peridot palette.
+- Cozy pixel art atau soft 2D illustration.
+- Warm lighting.
+- Rounded shapes.
+- Low visual aggression.
+- Soft green peridot palette.
 
 ### 15.2 Color Palette
 
 Core colors:
 
-* Peridot green
-* Warm beige
-* Moss green
-* Soft brown
-* Cream UI
-* Gentle gold accent
+- Peridot green
+- Warm beige
+- Moss green
+- Soft brown
+- Cream UI
+- Gentle gold accent
 
 Avoid:
 
-* Harsh red
-* Neon overload
-* Heavy black UI
-* Aggressive contrast
+- Harsh red
+- Neon overload
+- Heavy black UI
+- Aggressive contrast
 
 ### 15.3 Animation Style
 
@@ -651,14 +646,14 @@ Helper animation harus menjadi sumber charm.
 
 Important animations:
 
-* idle blink,
-* walk/run,
-* aim,
-* punch,
-* hit reaction,
-* miss reaction,
-* tired/sleepy idle,
-* costume-specific idle.
+- idle blink,
+- walk/run,
+- aim,
+- punch,
+- hit reaction,
+- miss reaction,
+- tired/sleepy idle,
+- costume-specific idle.
 
 ---
 
@@ -668,18 +663,18 @@ Audio sangat penting untuk game seperti ini.
 
 ### 16.1 Sound Effects
 
-* Soft pebble clink
-* Tiny punch pop
-* Shard sparkle
-* Footstep tap
-* Miss squeak
-* UI soft click
+- Soft pebble clink
+- Tiny punch pop
+- Shard sparkle
+- Footstep tap
+- Miss squeak
+- UI soft click
 
 ### 16.2 Music
 
-* Minimal ambient loop
-* Cozy, light, not too melodic
-* Should be safe to play for long sessions
+- Minimal ambient loop
+- Cozy, light, not too melodic
+- Should be safe to play for long sessions
 
 ### 16.3 Audio Rule
 
@@ -691,12 +686,12 @@ Tidak boleh melelahkan. Karena game akan berjalan lama, semua sound harus pendek
 
 ### 17.1 Recommended Stack
 
-* **Tauri**: desktop wrapper
-* **React + Vite**: UI, menus, panels
-* **PixiJS**: game rendering
-* **Matter.js or custom physics**: pebble physics
-* **Zustand**: state management
-* **LocalStorage / Tauri file system**: save data
+- **Tauri**: desktop wrapper
+- **React + Vite**: UI, menus, panels
+- **PixiJS**: game rendering
+- **Matter.js or custom physics**: pebble physics
+- **Zustand**: state management
+- **LocalStorage / Tauri file system**: save data
 
 ### 17.2 Architecture Rule
 
@@ -704,9 +699,9 @@ React jangan dipakai untuk render semua pebble/helper setiap frame.
 
 Recommended split:
 
-* PixiJS handles arena, helper sprites, pebble sprites, animation.
-* React handles UI panel, shop, upgrades, settings.
-* Game loop runs independently from React render cycle.
+- PixiJS handles arena, helper sprites, pebble sprites, animation.
+- React handles UI panel, shop, upgrades, settings.
+- Game loop runs independently from React render cycle.
 
 ### 17.3 Physics Complexity
 
@@ -714,18 +709,18 @@ Keep physics simple.
 
 Pebble needs:
 
-* position,
-* velocity,
-* friction,
-* wall bounce,
-* punch impulse.
+- position,
+- velocity,
+- friction,
+- wall bounce,
+- punch impulse.
 
 Helper does not need full physics. Helper can use simple pathfinding/movement:
 
-* choose target,
-* move toward target,
-* stop near target,
-* punch.
+- choose target,
+- move toward target,
+- stop near target,
+- punch.
 
 ---
 
@@ -733,15 +728,15 @@ Helper does not need full physics. Helper can use simple pathfinding/movement:
 
 ### 18.1 MVP Features
 
-* 1 arena
-* 1 pebble type
-* 1 helper type
-* hit/miss system
-* shard currency
-* 5 upgrades
-* simple save system
-* basic sound effects
-* basic costume system with 3 costumes
+- 1 arena
+- 1 pebble type
+- 1 helper type
+- hit/miss system
+- shard currency
+- 5 upgrades
+- simple save system
+- basic sound effects
+- basic costume system with 3 costumes
 
 ### 18.2 MVP Upgrade List
 
@@ -755,9 +750,9 @@ Helper does not need full physics. Helper can use simple pathfinding/movement:
 
 No traditional win condition. MVP target is:
 
-* Player can play 15–30 minutes.
-* Player sees visible progression.
-* Player wants to unlock one more helper/costume.
+- Player can play 15–30 minutes.
+- Player sees visible progression.
+- Player wants to unlock one more helper/costume.
 
 ---
 
@@ -765,15 +760,15 @@ No traditional win condition. MVP target is:
 
 A good vertical slice should show:
 
-* cozy arena,
-* cute helper,
-* pebble rolling,
-* punch hit,
-* punch miss,
-* shard gain,
-* upgrade purchase,
-* costume change,
-* saved progress.
+- cozy arena,
+- cute helper,
+- pebble rolling,
+- punch hit,
+- punch miss,
+- shard gain,
+- upgrade purchase,
+- costume change,
+- saved progress.
 
 If this feels satisfying, the game has potential.
 
@@ -796,14 +791,14 @@ This game shares the broad genre idea of a simple physics incremental loop, but 
 
 The safest creative direction is to avoid copying:
 
-* coin visuals,
-* casino/gambling theme,
-* red table layout,
-* helper shape/silhouette,
-* exact UI composition,
-* item names,
-* upgrade names,
-* sound design.
+- coin visuals,
+- casino/gambling theme,
+- red table layout,
+- helper shape/silhouette,
+- exact UI composition,
+- item names,
+- upgrade names,
+- sound design.
 
 ---
 
@@ -811,38 +806,38 @@ The safest creative direction is to avoid copying:
 
 ### Phase 1 — Core Feel
 
-* Create arena.
-* Add one pebble.
-* Add one helper.
-* Helper chases pebble.
-* Helper punches pebble.
-* Pebble rolls after hit.
-* Hit creates shard.
-* Miss triggers cute animation.
+- Create arena.
+- Add one pebble.
+- Add one helper.
+- Helper chases pebble.
+- Helper punches pebble.
+- Pebble rolls after hit.
+- Hit creates shard.
+- Miss triggers cute animation.
 
 ### Phase 2 — Economy
 
-* Add shard counter.
-* Add upgrade panel.
-* Add helper speed upgrade.
-* Add accuracy upgrade.
-* Add pebble value upgrade.
+- Add shard counter.
+- Add upgrade panel.
+- Add helper speed upgrade.
+- Add accuracy upgrade.
+- Add pebble value upgrade.
 
 ### Phase 3 — Charm
 
-* Add 3 miss animations.
-* Add soft sound effects.
-* Add sparkle particles.
-* Add idle animations.
-* Add 3 costumes.
+- Add 3 miss animations.
+- Add soft sound effects.
+- Add sparkle particles.
+- Add idle animations.
+- Add 3 costumes.
 
 ### Phase 4 — Demo Polish
 
-* Add save/load.
-* Add settings.
-* Add tutorial overlay.
-* Add Steam capsule/key art.
-* Add 10–15 minutes of progression.
+- Add save/load.
+- Add settings.
+- Add tutorial overlay.
+- Add Steam capsule/key art.
+- Add 10–15 minutes of progression.
 
 ---
 
@@ -852,37 +847,37 @@ The safest creative direction is to avoid copying:
 
 Solution:
 
-* Improve animation timing.
-* Add better sound feedback.
-* Make hit/miss visually satisfying.
-* Add early upgrades faster.
+- Improve animation timing.
+- Add better sound feedback.
+- Make hit/miss visually satisfying.
+- Add early upgrades faster.
 
 ### Risk 2: Too much chaos
 
 Solution:
 
-* Limit pebble count.
-* Use soft particles.
-* Keep movement speed moderate.
-* Avoid screen shake.
+- Limit pebble count.
+- Use soft particles.
+- Keep movement speed moderate.
+- Avoid screen shake.
 
 ### Risk 3: Too similar to inspiration
 
 Solution:
 
-* Push crystal garden theme.
-* Use punching instead of flipping.
-* Make miss behavior central.
-* Make cosmetics and helper personality core.
+- Push crystal garden theme.
+- Use punching instead of flipping.
+- Make miss behavior central.
+- Make cosmetics and helper personality core.
 
 ### Risk 4: React performance issues
 
 Solution:
 
-* Render gameplay in PixiJS.
-* Keep React for UI only.
-* Batch state updates.
-* Do not update React state every frame.
+- Render gameplay in PixiJS.
+- Keep React for UI only.
+- Batch state updates.
+- Do not update React state every frame.
 
 ---
 
@@ -890,12 +885,12 @@ Solution:
 
 The prototype is successful if:
 
-* Player understands the game without explanation.
-* Watching helper punch pebble feels satisfying.
-* Miss makes player smile, not annoyed.
-* Player wants to buy at least one upgrade.
-* Player wants to unlock or change helper costume.
-* The game can run smoothly for long idle sessions.
+- Player understands the game without explanation.
+- Watching helper punch pebble feels satisfying.
+- Miss makes player smile, not annoyed.
+- Player wants to buy at least one upgrade.
+- Player wants to unlock or change helper costume.
+- The game can run smoothly for long idle sessions.
 
 ---
 

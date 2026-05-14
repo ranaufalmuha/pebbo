@@ -1,13 +1,13 @@
 import { useEffect } from "react";
-import { GameLayout } from "./ui/GameLayout";
+import { GameLayout } from "./components/GameLayout";
 import { useGameStore } from "./store/useGameStore";
 
 export function App() {
-  const loadGameState = useGameStore((s) => s.loadGameState);
+  const loadGame = useGameStore((s) => s.loadGame);
 
   useEffect(() => {
-    loadGameState();
-  }, [loadGameState]);
+    loadGame();
+  }, []);
 
   return <GameLayout />;
 }
